@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kempstronauts - How the Word Is Passed Tour</title>
+    <link rel="icon" href="images/astronaut.png" type="image/x-icon">
+    <style>
+        /* Modern CSS Reset */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Properties */
+        :root {
+            --primary: #4A4EB1;
+            --secondary: #4A90E2;
+            --accent: #E6EFFF;
+            --dark: #1a1a1a;
+            --light: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Modern Header */
+        .header {
+            background: rgba(74, 78, 177, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: var(--light);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--light);
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: url('data:image/svg+xml,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="rgba(255, 255, 255, 0.1)" d="M47.5,-51.1C59.9,-35.3,67.3,-17.6,66.5,-0.8C65.7,16.1,56.7,32.2,44.2,45.8C31.7,59.4,15.8,70.5,-1.9,72.4C-19.6,74.3,-39.2,67,-54.3,53.4C-69.4,39.8,-80,19.9,-78.1,1.9C-76.2,-16.1,-61.8,-32.2,-46.6,-48C-31.4,-63.8,-15.7,-79.3,1,-80.3C17.6,-81.3,35.2,-66.8,47.5,-51.1Z" transform="translate(100 100)" /></svg>') no-repeat center center;
+            animation: rotate 20s linear infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-text {
+            max-width: 800px;
+            color: var(--light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            margin: 1rem 0;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Locations Grid */
+        .locations {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .location-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .location-card {
+            background: var(--light);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .location-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .location-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .location-content {
+            padding: 1.5rem;
+        }
+
+        .location-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: var(--light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Booking Section */
+        .booking {
+            background: var(--gradient);
+            color: var(--light);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .booking-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--light);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--light);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>Kempstronauts</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#locations">Locations</a></li>
+                    <li><a href="#booking">Book a Tour</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h2>Unlocking the secrets of places long traveled</h2>
+            <h1>How the Word is Passed</h1>
+            <p>Experience history where it happened.</p>
+        </div>
+    </section>
+
+    <section id="locations" class="locations">
+        <div class="location-grid">
+            <div class="location-card">
+                <div class="location-number">1</div>
+                <img src="images/galveston.jpg" alt="Juneteenth statue at Galveston Island" class="location-img">
+                <div class="location-content">
+                    <h3>Attend the Juneteenth celebration</h3>
+                    <p>Galveston Island, TX</p>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <div class="location-number">2</div>
+                <img src="images/wall-street.jpg" alt="Wall Street Stock Exchange" class="location-img">
+                <div class="location-content">
+                    <h3>Discover the true history of Wall St.</h3>
+                    <p>NYC</p>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <div class="location-number">3</div>
+                <img src="images/angola-rodeo.jpeg" alt="Angola Prison Rodeo" class="location-img">
+                <div class="location-content">
+                    <h3>Enjoy the Angola Prison rodeo</h3>
+                    <p>Louisiana</p>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <div class="location-number">4</div>
+                <img src="images/goree.webp" alt="Gorée Island Senegal" class="location-img">
+                <div class="location-content">
+                    <h3>Discover the international impact of the Slave Trade</h3>
+                    <p>Gorée, Senegal</p>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <div class="location-number">5</div>
+                <img src="images/monticello.jpg" alt="Monticello Estate" class="location-img">
+                <div class="location-content">
+                    <h3>Explore the history of Thomas Jefferson at Monticello</h3>
+                    <p>Albemarle County, Virginia</p>
+                </div>
+            </div>
+
+            <div class="location-card">
+                <div class="location-number">6</div>
+                <img src="images/whitney.jpg" alt="Whitney Plantation" class="location-img">
+                <div class="location-content">
+                    <h3>And the Whitney Plantation</h3>
+                    <p>Wallace, Louisiana</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking">
+        <div class="booking-content">
+            <h2>BOOK A TOUR</h2>
+            <p>Explore our complex history and gain a deeper understanding of how the past shapes our present.</p>
+            <a href="mailto:tour@kempstronauts.live" class="btn">EMAIL US TO BOOK</a>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <p>Contact Us: tour@kempstronauts.live | Phone: (504) 274-1949</p>
+        <p>Address: 2021 Smith Ave, New Orleans, LA 70126</p>
+        <div class="social-links">
+            <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">Instagram</a>
+        </div>
+    </footer>
+</body>
+</html>
